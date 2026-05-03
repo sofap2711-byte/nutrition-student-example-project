@@ -7,6 +7,16 @@ from src.core.analytics import (
     top_products_by_calories,
 )
 
+from src.core.analytics import (
+    total_meals,
+    total_calories,
+    average_calories,
+    calories_by_meal_type,
+    calories_by_goal,
+    top_products_by_calories,
+    avg_calories_by_meal_type,  # ← добавить эту строку
+)
+
 def build_text_report(df):
     lines = []
     lines.append("=== NUTRITION ANALYTICS REPORT ===")
