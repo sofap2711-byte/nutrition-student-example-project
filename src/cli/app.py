@@ -1,19 +1,23 @@
+
 from src.core.data_loader import load_nutrition_data
 from src.core.reporting import build_text_report
-from src.core.analytics import filter_by_goal, filter_by_meal_type
+from src.core.analytics import filter_by_goal, filter_by_meal_type, filter_by_date_range
 from src.core.charts import plot_calories_by_meal_type, plot_calories_by_goal
 
 def show_menu():
-    print("=== Nutrition Analytics Project ===")
+    print("\n=== Nutrition Analytics Project ===")
     print("1 - Show full nutrition report")
     print("2 - Show report for one goal")
     print("3 - Show report for one meal type")
     print("4 - Plot calories by meal type")
     print("5 - Plot calories by goal")
+    print("6 - Show report for date range")
     print("0 - Exit")
 
 def main():
+    print("Loading data...")
     df = load_nutrition_data()
+    print(f"Loaded {len(df)} records")
 
     while True:
         show_menu()
@@ -21,6 +25,7 @@ def main():
 
         if choice == "1":
             print(build_text_report(df))
+
         elif choice == "2":
             goal = input("Enter goal (weight_loss/maintenance/muscle_gain): ").strip()
             filtered = filter_by_goal(df, goal)
@@ -28,6 +33,7 @@ def main():
                 print("No rows for this goal.")
             else:
                 print(build_text_report(filtered))
+
         elif choice == "3":
             meal_type = input("Enter meal type (breakfast/lunch/dinner/snack): ").strip()
             filtered = filter_by_meal_type(df, meal_type)
@@ -35,19 +41,32 @@ def main():
                 print("No rows for this meal type.")
             else:
                 print(build_text_report(filtered))
+
         elif choice == "4":
             plot_calories_by_meal_type(df)
+
         elif choice == "5":
             plot_calories_by_goal(df)
+
+        elif choice == "6":
+            print("Enter dates in format YYYY-MM-DD")
+            start = input("Start date: ").strip()
+            end = input("End date: ").strip()
+            filtered = filter_by_date_range(df, start, end)
+            if len(filtered) == 0:
+                print(f"No rows for date range: {start} to {end}")
+            else:
+                print(build_text_report(filtered))
+
         elif choice == "0":
             print("Program finished.")
             break
+
         else:
             print("Unknown command.")
 
 if __name__ == "__main__":
     main()
-
 ## Объяснение модуля app.py
 
 # Этот файл реализует простое консольное приложение для работы с данными о питании.
