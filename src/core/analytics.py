@@ -27,6 +27,10 @@ def filter_by_goal(df, goal):
 def filter_by_meal_type(df, meal_type):
     return df[df["meal_type"] == meal_type].copy()
 
+def filter_by_city(df, city):
+    """Фильтрация данных по городу"""
+    return df[df["city"] == city].copy()
+
 
 # Этот модуль содержит функции для подсчёта и группировки данных в `DataFrame` с питанием.
 

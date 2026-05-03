@@ -1,15 +1,16 @@
 from src.core.data_loader import load_nutrition_data
 from src.core.reporting import build_text_report
-from src.core.analytics import filter_by_goal, filter_by_meal_type
+from src.core.analytics import filter_by_goal, filter_by_meal_type, filter_by_city
 from src.core.charts import plot_calories_by_meal_type, plot_calories_by_goal
 
 def show_menu():
-    print("=== Nutrition Analytics Project ===")
+    print("\n=== Nutrition Analytics Project ===")
     print("1 - Show full nutrition report")
     print("2 - Show report for one goal")
     print("3 - Show report for one meal type")
     print("4 - Plot calories by meal type")
     print("5 - Plot calories by goal")
+    print("6 - Show report for one city")  
     print("0 - Exit")
 
 def main():
@@ -39,6 +40,13 @@ def main():
             plot_calories_by_meal_type(df)
         elif choice == "5":
             plot_calories_by_goal(df)
+        elif choice == "6":
+            city = input("Enter city (Sochi/Moscow/Kazan/Novosibirsk/Perm/Ufa): ").strip()
+            filtered = filter_by_city(df, city)
+            if len(filtered) == 0:
+                print(f"No rows for city: {city}")
+            else:
+                print(build_text_report(filtered))    
         elif choice == "0":
             print("Program finished.")
             break
